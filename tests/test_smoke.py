@@ -1,6 +1,6 @@
 from polymer_platform.chem.formulas import molecular_weight_from_formula
 from polymer_platform.chem.validation import validate_polyurethane_batch
-from polymer_platform.db.sqlite_store import init_database
+from polymer_platform.db.sqlite_store import init_database, list_experiments, list_materials
 
 
 def test_formula_weight() -> None:
@@ -20,6 +20,11 @@ def test_polyurethane_batch_checks() -> None:
     assert result["status"] in {"ok", "needs_review"}
 
 
-def test_init_database() -> None:
+def test_init_database(tmp_path, monkeypatch) -> None:
+    database = tmp_path / "nested" / "test.db"
+    monkeypatch.setenv("POLYMER_PLATFORM_DB", str(database))
     init_database()
-    assert True
+
+    assert database.is_file()
+    assert list_materials() == []
+    assert list_experiments() == []

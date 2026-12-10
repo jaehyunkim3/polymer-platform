@@ -40,6 +40,10 @@ python -m polymer_platform init-db
 python -m polymer_platform seed-db
 ```
 
+Run `seed-db` again to reuse the existing default materials. Set `POLYMER_PLATFORM_DB` to use a specific SQLite file. A source checkout defaults to its project database. An installed wheel defaults to the current working directory.
+
+To install the package from the source checkout, run `python -m pip install .`. The installation includes the CLI, subpackages, and SQLite schema.
+
 ### 4) Run smoke test
 
 ```bash

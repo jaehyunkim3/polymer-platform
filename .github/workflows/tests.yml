@@ -1,0 +1,39 @@
+name: Polymer platform tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install build pytest
+      - run: python -m pytest
+      - run: python -m build --wheel
+      - run: python -m pip install dist/*.whl
+      - name: Check the installed CLI and schema
+        working-directory: ${{ runner.temp }}
+        env:
+          POLYMER_PLATFORM_DB: ${{ runner.temp }}/polymer-check/install.db
+        run: |
+          python -m polymer_platform init-db
+          python -m polymer_platform seed-db
+          python -m polymer_platform seed-db
+          python -m polymer_platform show-materials
+          python -m polymer_platform smoke-test

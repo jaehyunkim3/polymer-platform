@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "polymer-platform"
-version = "0.1.0"
+version = "0.1.1"
 description = "Polymer property prediction and experimental validation platform"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,8 +26,11 @@ ai = [
   "rdkit>=2023.09.0",
 ]
 
-[tool.setuptools]
-packages = ["polymer_platform"]
+[tool.setuptools.packages.find]
+include = ["polymer_platform", "polymer_platform.*"]
+
+[tool.setuptools.package-data]
+"polymer_platform.db" = ["schema.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

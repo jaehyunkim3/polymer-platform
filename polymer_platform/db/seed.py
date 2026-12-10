@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from polymer_platform.db.sqlite_store import insert_material
+from polymer_platform.db.sqlite_store import insert_seed_materials
 
 
 def seed_default_materials() -> list[int]:
@@ -40,7 +40,4 @@ def seed_default_materials() -> list[int]:
         },
     ]
 
-    ids = []
-    for material in materials:
-        ids.append(insert_material(material))
-    return ids
+    return insert_seed_materials(materials)

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 
+from polymer_platform.config import get_database_path
+
 from polymer_platform.db.seed import seed_default_materials
 from polymer_platform.db.sqlite_store import init_database, list_materials, list_experiments
 from polymer_platform.examples.polyurethane_demo import run_demo
@@ -9,13 +11,13 @@ from polymer_platform.examples.polyurethane_demo import run_demo
 
 def cmd_init_db(_: argparse.Namespace) -> int:
     init_database()
-    print("Database initialized at polymer_platform.db")
+    print(f"Database initialized at {get_database_path()}")
     return 0
 
 
 def cmd_seed_db(_: argparse.Namespace) -> int:
     seed_default_materials()
-    print("Seed materials inserted.")
+    print("Default materials ready.")
     return 0
 
 
